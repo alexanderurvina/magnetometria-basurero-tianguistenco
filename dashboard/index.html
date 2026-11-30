@@ -1,0 +1,160 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.mg{max-width:1080px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.mg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0 0 var(--cds-gap-sm)}
+.mg h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.mg p,.mg li{font-size:var(--cds-font-size-body);line-height:1.55;max-width:760px}
+.mg .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.mg .q{border-left:3px solid var(--color-border-line);padding:var(--cds-pad-sm) var(--cds-pad-md);margin:var(--cds-gap-md) 0;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading)}
+.mg .muted{color:var(--color-fg-muted)}
+.mg .cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mg .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0}
+.mg .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.mg .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.mg .card p{margin:var(--cds-gap-xs) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mg .num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.mg .ctrls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;margin:var(--cds-gap-sm) 0}
+.mg .ctrls label{font-size:var(--cds-font-size-caption);display:flex;gap:6px;align-items:center}
+.mg .chartbox{position:relative;min-height:320px}
+.mg .mapbox{position:relative;min-height:420px}
+.mg .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.45;max-width:260px;z-index:5}
+.mg .tip b{font-weight:var(--cds-font-weight-medium)}
+.mg .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.mg .axis line,.mg .axis path{stroke:var(--cds-chart-axis)}
+.mg .grid line{stroke:var(--cds-chart-grid)}
+.mg .grid path{display:none}
+.mg .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg);align-items:start}
+.mg .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.mg .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.mg .tw{overflow-x:auto}
+.mg table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.mg th,.mg td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.mg th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.mg .ok{color:var(--color-ok)}.mg .warn{color:var(--color-warn)}.mg .bad{color:var(--color-bad)}
+.mg ol li,.mg ul li{margin-bottom:var(--cds-gap-xs)}
+.mg details{margin:var(--cds-gap-lg) 0;border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.mg summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.mg .capa-txt{margin:var(--cds-gap-xs) 0 0}
+@media print{.mg .ctrls{display:none}}
+</style>
+
+<div class="mg" lang="es-MX">
+
+<header id="encabezado">
+<h1>¿Qué hay bajo el basurero? Lo que el campo magnético sí y no dice</h1>
+<p class="sub">Levantamiento magnetométrico con magnetómetro de protones en la zona de transferencia de residuos Santiago Tianguistenco – Almoloya del Río, Estado de México. Reanálisis de los datos de la tesis de licenciatura (UAM Lerma, 2025).</p>
+<p class="q" id="pregunta">¿Qué tan confiable es la señal magnética que se asoció al acuífero bajo el basurero, y qué zonas justifican de verdad un estudio de seguimiento?</p>
+<p id="resumen">La señal más sólida es un contraste entre el norte y el sur del área: la mediana de la anomalía pasa de <span class="num" data-draw="k" data-source="kpi" data-field="mediana_norte" data-row="0" data-fmt="nt">—</span> nT a <span class="num" data-draw="k" data-source="kpi" data-field="mediana_sur" data-row="0" data-fmt="nt">—</span> nT. En cambio, la anomalía del suroeste que la tesis interpretó como acuífero pierde <span class="num" data-draw="k" data-source="kpi" data-field="sw_perdida_pct" data-row="0" data-fmt="pct">—</span> de su intensidad si se quitan <span class="num" data-draw="k" data-source="kpi" data-field="sospechosas" data-row="0" data-fmt="int">—</span> lecturas casi idénticas, y el punto más negativo del mapa original viene de una sola lectura defectuosa.</p>
+</header>
+
+<section id="kpis" class="tiles">
+<div class="card" id="kpi-lecturas"><div class="big" data-draw="k" data-source="kpi" data-field="lecturas" data-row="0" data-fmt="int">—</div><p>lecturas de campo en <span data-draw="k" data-source="kpi" data-field="estaciones" data-row="0" data-fmt="int">—</span> puntos de medición</p></div>
+<div class="card" id="kpi-espaciado"><div class="big"><span data-draw="k" data-source="kpi" data-field="espaciado_m" data-row="0" data-fmt="int">—</span> m</div><p>distancia típica (mediana) entre un punto de medición y el más cercano</p></div>
+<div class="card" id="kpi-lejos"><div class="big" data-draw="k" data-source="kpi" data-field="pct_lejos" data-row="0" data-fmt="pct">—</div><p>del mapa está a más de 50 m de cualquier medición: ahí el color es relleno de la interpolación, no dato</p></div>
+<div class="card" id="kpi-calidad"><div class="big"><span data-draw="k" data-source="kpi" data-field="descartadas" data-row="0" data-fmt="int">—</span> + <span data-draw="k" data-source="kpi" data-field="sospechosas" data-row="0" data-fmt="int">—</span></div><p>lecturas descartadas (imposibles frente a sus vecinas) + lecturas sospechosas (casi idénticas en sitios distintos)</p></div>
+</section>
+
+<h2 id="t-mapa">1. El mapa, capa por capa</h2>
+<p>Cada celda es un punto de una malla de 72 × 100 nodos (unos 7.5 m por lado), la misma que usó la tesis. El color muestra la <b>anomalía magnética</b>: cuánto se aleja el campo medido del campo normal de la Tierra en ese lugar (39,486.6 nT). Rojo es más fuerte de lo normal y azul más débil. Pasa el cursor para ver el valor y qué tan cerca está de una medición real.</p>
+<div class="ctrls">
+<label>Capa
+<select class="dash-select" id="sel-capa" aria-label="Capa del mapa">
+<option value="corregida">Anomalía revisada (este reanálisis)</option>
+<option value="tesis">Anomalía de la tesis (malla original)</option>
+<option value="sin_sospechosas">Revisada, sin las lecturas sospechosas</option>
+<option value="diferencia">Diferencia: revisada − tesis</option>
+<option value="rtp">Reducción al polo (revisada)</option>
+<option value="ca50">Continuación ascendente a 50 m (revisada)</option>
+<option value="senal_analitica">Señal analítica (revisada)</option>
+<option value="tesis_senal_analitica">Señal analítica de la tesis</option>
+<option value="confianza">Confianza: distancia a la medición más cercana</option>
+</select></label>
+<label><input type="checkbox" id="chk-atenuar" checked> Atenuar zonas sin mediciones cercanas</label>
+<label><input type="checkbox" id="chk-puntos" checked> Mostrar puntos de medición</label>
+</div>
+<div class="capa-txt">
+<p class="cap" data-capa="corregida">Lecturas repetidas promediadas (mediana) por punto, 2 lecturas descartadas, sin la corrección de deriva del Excel (ver sección 4) e interpolación suave (spline de placa delgada).</p>
+<p class="cap" data-capa="tesis" hidden>La malla CMR2A que alimentó todos los mapas derivados de la tesis. Su mínimo profundo, en la mitad norte, coincide con la lectura 38.</p>
+<p class="cap" data-capa="sin_sospechosas" hidden>Igual que la revisada, pero sin las 7 lecturas de ~38,050 nT. Compara el suroeste con la capa revisada: la mancha azul se reduce mucho.</p>
+<p class="cap" data-capa="diferencia" hidden>Dónde cambia el mapa al corregir. Los extremos se concentran donde había lecturas defectuosas.</p>
+<p class="cap" data-capa="rtp" hidden>Recoloca las anomalías encima de su fuente (inclinación 46.6°, declinación 4.2°). Con puntos cada ~25 m, los detalles menores a unos 50 m no son confiables.</p>
+<p class="cap" data-capa="ca50" hidden>Simula medir 50 m más arriba: quedan solo las fuentes amplias o profundas. El contraste norte–sur sobrevive; las manchas pequeñas no.</p>
+<p class="cap" data-capa="senal_analitica" hidden>Resalta bordes y fuentes concentradas, como objetos metálicos enterrados.</p>
+<p class="cap" data-capa="tesis_senal_analitica" hidden>La señal analítica original (5 m). Su máximo está encima de la lectura 38.</p>
+<p class="cap" data-capa="confianza" hidden>Verde: medición a ≤ 25 m. Amarillo: 25–50 m. Gris: más de 50 m, la interpolación inventa la forma.</p>
+</div>
+<div class="mapbox" id="mapa" data-draw="mapa" data-source="malla estaciones lecturas">—</div>
+<div class="legend" id="leyenda-puntos"><span><span class="sw" style="background:var(--color-fg)"></span>punto de medición</span><span><span class="sw" style="background:var(--color-warn)"></span>con lectura sospechosa</span><span><span class="sw" style="background:var(--color-bad)"></span>lectura descartada</span></div>
+
+<h2 id="t-hallazgos">2. Qué cambia al revisar los datos</h2>
+<div class="two">
+<div class="card" id="h-38">
+<p style="margin:0;color:var(--color-fg);font-size:var(--cds-font-size-body)"><b>El extremo del mapa original es una sola lectura.</b> El mínimo de la malla de la tesis (<span class="num" data-draw="k" data-source="kpi" data-field="tesis_min" data-row="0" data-fmt="nt">—</span> nT) y el máximo de su señal analítica están a <span class="num" data-draw="k" data-source="kpi" data-field="tesis_min_dist38" data-row="0" data-fmt="int">—</span> m de la lectura 38, que marcó <span class="num" data-draw="k" data-source="kpi" data-field="campo38" data-row="0" data-fmt="nt">—</span> nT: <span class="num" data-draw="k" data-source="kpi" data-field="dif38" data-row="0" data-fmt="nt">—</span> nT respecto a sus vecinas. Ningún cuerpo natural produce un salto así en un solo punto; es un error de lectura o un objeto metálico pegado al sensor.</p>
+</div>
+<div class="card" id="h-sw">
+<p style="margin:0;color:var(--color-fg);font-size:var(--cds-font-size-body)"><b>La anomalía del suroeste depende de 7 lecturas.</b> Siete puntos separados hasta 530 m entre sí marcaron casi lo mismo (38,028–38,076 nT), mientras sus vecinos más cercanos marcan cientos de nT más. Con ellas, la anomalía media del suroeste es <span class="num" data-draw="k" data-source="kpi" data-field="sw_con" data-row="0" data-fmt="nt">—</span> nT y el área por debajo de −1,000 nT es <span class="num" data-draw="k" data-source="kpi" data-field="area_con_ha" data-row="0" data-fmt="ha">—</span> ha; sin ellas, <span class="num" data-draw="k" data-source="kpi" data-field="sw_sin" data-row="0" data-fmt="nt">—</span> nT y <span class="num" data-draw="k" data-source="kpi" data-field="area_sin_ha" data-row="0" data-fmt="ha">—</span> ha.</p>
+</div>
+</div>
+
+<h3 class="cap" id="t-recorrido" style="margin-top:var(--cds-gap-lg)">Las 147 lecturas en el orden en que se tomaron</h3>
+<div class="chartbox" id="recorrido" data-draw="recorrido" data-source="lecturas">—</div>
+<p class="cap">Eje vertical recortado entre 37,000 y 41,200 nT; las dos lecturas descartadas quedan fuera de escala y se marcan con un triángulo en el borde.</p>
+
+<h2 id="t-norte-sur">3. Lo que sí se sostiene: el norte y el sur son distintos</h2>
+<p>Cada punto es un sitio de medición. La diferencia entre las dos mitades se repite en decenas de puntos, sobrevive a quitar lecturas dudosas y no se explica por cambiar de recorrido: en los sitios que ambos recorridos midieron a menos de 10 m, las lecturas difieren entre <span class="num" data-draw="k" data-source="kpi" data-field="cruce_min" data-row="0" data-fmt="int">—</span> y <span class="num" data-draw="k" data-source="kpi" data-field="cruce_max" data-row="0" data-fmt="int">—</span> nT, bastante menos que el contraste.</p>
+<div class="chartbox" id="zonas" data-draw="zonas" data-source="estaciones kpi" style="min-height:220px">—</div>
+<p class="cap">El sur, además, tiene saltos fuertes entre puntos vecinos (cientos de nT en 25–50 m). Ese patrón es típico de material metálico o de relleno heterogéneo enterrado, más que de agua.</p>
+
+<h2 id="t-deriva">4. Una corrección que no hay que repetir</h2>
+<p>El Excel de la tesis corrige la deriva diaria con la función <code>MINUTE()</code>, que solo devuelve los minutos de la hora: a los 61 minutos vuelve a 1. Además, el cierre de cada recorrido no se hizo en el mismo punto de la base. El resultado es una corrección en dientes de sierra de hasta <span class="num" data-draw="k" data-source="kpi" data-field="deriva_max" data-row="0" data-fmt="nt">—</span> nT, cuando la variación diaria real suele ser de decenas de nT. La malla final no parece haberla usado, pero conviene quitarla del documento.</p>
+<div class="chartbox" id="deriva" data-draw="deriva" data-source="lecturas" style="min-height:260px">—</div>
+
+<h2 id="t-repeticion">5. ¿Qué tanto se repite una medición en el mismo punto?</h2>
+<p>Donde se tomaron varias lecturas seguidas en el mismo sitio, la diferencia entre la mayor y la menor es una medida directa del ruido. En la mayoría es pequeña, pero en algunos sitios supera los cientos de nT, lo que indica gradientes muy fuertes (metal cercano) o lecturas inestables del equipo.</p>
+<div class="tw"><table id="tabla-rep" data-source="estaciones" data-row-key="puntos">
+<thead><tr><th data-field="puntos">Lecturas (núm.)</th><th data-field="recorrido">Recorrido</th><th data-field="lecturas">Repeticiones</th><th data-field="campo_nT">Campo, mediana (nT)</th><th data-field="rango_repeticion_nT">Diferencia máx.−mín. (nT)</th></tr></thead>
+<tbody data-draw="tabla-rep"></tbody>
+</table></div>
+
+<h2 id="t-no">6. Lo que estos datos no permiten afirmar todavía</h2>
+<ul>
+<li><b>Que la zona azul sea agua o lixiviado.</b> El agua es casi no magnética (susceptibilidad del orden de −0.00001 SI); no puede bajar el campo cientos de nT. Una anomalía así se explica mejor por cambios de roca o suelo, rellenos o metal.</li>
+<li><b>Una profundidad menor a 10 m o un área de 3,800–4,100 m².</b> Con puntos cada ~25 m y muchas zonas a más de 50 m de una medición, el mapa no resuelve cuerpos de ese tamaño.</li>
+<li><b>La relación exacta con el basurero.</b> Falta superponer el contorno del predio y la topografía; la altitud del GPS no es usable (difiere ~95 m entre recorridos en el mismo punto y registra un valor de 5,204 m).</li>
+</ul>
+
+<h2 id="t-siguiente">7. Qué medir después</h2>
+<ol>
+<li>Revisar la libreta de campo de las 7 lecturas sospechosas y de las lecturas 38 y 139.</li>
+<li>Repetir 2 o 3 líneas en el sur y suroeste con regreso a la base cada hora y lecturas repetidas por punto.</li>
+<li>Pedir al Observatorio Magnético de Teoloyucan (UNAM) los datos del día del levantamiento para la corrección diurna.</li>
+<li>Una línea de tomografía eléctrica (resistividad) que cruce del norte al sur: es el método que sí distingue zonas húmedas.</li>
+<li>Muestrear agua en pozos o norias cercanos: es lo único que confirma contaminación.</li>
+</ol>
+
+<details id="metodo">
+<summary>Cómo se hizo este reanálisis (pasos reproducibles)</summary>
+<ol>
+<li>Lecturas: hoja «Datos Campo» del Excel (147 lecturas, dos recorridos: A al norte y B al sur).</li>
+<li>Anomalía = campo medido − 39,486.6 nT (valor de referencia IGRF usado en la tesis, constante en toda el área).</li>
+<li>Control de calidad: cada lectura se compara con la mediana de los 6 sitios vecinos. Más de 3,000 nT de diferencia = descartada. Las lecturas entre 38,020 y 38,080 nT se marcan como sospechosas por repetirse en sitios distintos.</li>
+<li>Lecturas repetidas en el mismo punto: se usa la mediana.</li>
+<li>Sin corrección de deriva: no hubo regreso al mismo punto base y los recorridos coinciden entre sí dentro de ~100 nT.</li>
+<li>Interpolación: spline de placa delgada con suavizado sobre la misma malla de la tesis. Filtros (reducción al polo, continuación ascendente, señal analítica) por transformada de Fourier.</li>
+<li>El código completo está en las fuentes de este tablero.</li>
+</ol>
+</details>
+<details id="glosario">
+<summary>Glosario</summary>
+<ul>
+<li><b>nT (nanotesla):</b> unidad del campo magnético. El campo de la Tierra aquí ronda los 39,500 nT.</li>
+<li><b>Anomalía:</b> diferencia entre lo medido y lo esperado. Positiva = más fuerte; negativa = más débil.</li>
+<li><b>Deriva diurna:</b> el campo cambia un poco a lo largo del día por el Sol; se corrige midiendo varias veces en un punto fijo (base).</li>
+<li><b>Interpolación:</b> estimar valores entre puntos medidos. Entre más lejos del dato, menos confiable.</li>
+</ul>
+</details>
+
+</div>
+
+<script src="app.js"></script>
