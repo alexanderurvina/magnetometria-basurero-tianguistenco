@@ -1,5 +1,7 @@
 # ¿Qué hay bajo el basurero? Reanálisis magnetométrico
 
+![Mapa de la anomalía magnética revisada y cifras clave del reanálisis](docs/portada.png)
+
 Reanálisis reproducible de un levantamiento magnetométrico terrestre (magnetómetro de protones) en la zona de transferencia de residuos Santiago Tianguistenco – Almoloya del Río, Estado de México. Los datos provienen de mi tesis de licenciatura en Ingeniería en Ciencia y Tecnología del Agua (UAM Lerma, 2025).
 
 ## Pregunta
@@ -50,7 +52,7 @@ python src/pipeline.py data/raw/datos_magnetometria.xlsx data/raw/grids_tesis da
 4. **Interpolación:** spline de placa delgada con suavizado, sobre la misma malla de 72 × 100 nodos de la tesis.
 5. **Filtros por transformada de Fourier:** reducción al polo (I = 46.56°, D = 4.16°), continuación ascendente y señal analítica.
 
-**Herramientas:** Python (pandas, NumPy, SciPy), d3.js.
+**Herramientas:** Python (pandas, NumPy, SciPy), Claude Data (tablero interactivo), d3.js.
 
 ## Próximos pasos
 
